@@ -98,6 +98,7 @@ namespace WordPuzzle
         }
 
         // Oyun puanlarını sütun grafiği olarak gösterir.
+        // Oyun puanlarını sütun grafiği olarak gösterir.
         private void DisplayChart()
         {
             chartScores.Series.Clear();
@@ -108,10 +109,13 @@ namespace WordPuzzle
             series.ChartType = SeriesChartType.Column;
             series.Color = Color.SteelBlue;
             series.IsValueShownAsLabel = true;
+            series.IsXValueIndexed = true;
 
             for (int i = 0; i < scores.Count; i++)
             {
-                series.Points.AddXY("Oyun " + (i + 1), scores[i]);
+                int index = series.Points.AddXY(i + 1, scores[i]);
+
+                series.Points[index].AxisLabel = "Oyun " + (i + 1);
             }
 
             chartScores.Series.Add(series);
@@ -122,9 +126,9 @@ namespace WordPuzzle
             chartScores.ChartAreas[0].AxisY.Title = "Puan";
 
             chartScores.ChartAreas[0].AxisX.MajorGrid.Enabled = false;
+            chartScores.ChartAreas[0].AxisX.Interval = 1;
             chartScores.ChartAreas[0].AxisY.Minimum = 0;
         }
-
         // İstatistik ekranını kapatır ve ana menüye döner.
         private void btnBack_Click(object sender, EventArgs e)
         {
