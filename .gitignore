@@ -1,0 +1,11 @@
+.vs/
+bin/
+obj/
+
+*.user
+*.suo
+
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
